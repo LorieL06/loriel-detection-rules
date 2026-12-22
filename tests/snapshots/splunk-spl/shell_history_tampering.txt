@@ -1,0 +1,1 @@
+CommandLine IN ("*history -c*", "*unset HISTFILE*", "*HISTFILE=/dev/null*", "*HISTSIZE=0*", "*HISTFILESIZE=0*") OR ((Image IN ("*/rm", "*/shred", "*/truncate")) (CommandLine IN ("*.bash_history*", "*.zsh_history*"))) OR (Image="*/ln" CommandLine="*/dev/null*" CommandLine="*_history*")

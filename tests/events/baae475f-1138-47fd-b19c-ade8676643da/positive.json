@@ -1,0 +1,20 @@
+[
+  {
+    "timestamp": "2026-12-22T09:00:00Z",
+    "EventID": 7045,
+    "Provider_Name": "Service Control Manager",
+    "ServiceName": "WinUpdateSvc",
+    "ImagePath": "C:\\Users\\Public\\svc.exe",
+    "StartType": "auto start",
+    "AccountName": "LocalSystem"
+  },
+  {
+    "timestamp": "2026-12-22T09:00:20Z",
+    "EventID": 7045,
+    "Provider_Name": "Service Control Manager",
+    "ServiceName": "BTOBTO",
+    "ImagePath": "%COMSPEC% /Q /c echo cd ^> \\\\127.0.0.1\\C$\\__output 2^>^&1 > %TEMP%\\execute.bat",
+    "StartType": "auto start",
+    "AccountName": "LocalSystem"
+  }
+]

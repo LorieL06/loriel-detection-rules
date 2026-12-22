@@ -1,0 +1,13 @@
+[
+  {
+    "timestamp": "2026-12-22T09:00:00Z",
+    "EventID": 4720,
+    "TargetUserName": "WS-ACC-07$",
+    "SubjectUserName": "SYSTEM"
+  },
+  {
+    "timestamp": "2026-12-22T09:00:02Z",
+    "EventID": 4722,
+    "TargetUserName": "support_tmp"
+  }
+]

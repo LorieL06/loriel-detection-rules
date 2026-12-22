@@ -1,0 +1,1 @@
+from * metadata _id, _index, _version | where (ends_with(to_lower(`process.executable`), "/usermod") or ends_with(to_lower(`process.executable`), "/gpasswd")) and (to_lower(`process.command_line`) like "* sudo*" or to_lower(`process.command_line`) like "* wheel*" or to_lower(`process.command_line`) like "* adm*" or to_lower(`process.command_line`) like "* root*")

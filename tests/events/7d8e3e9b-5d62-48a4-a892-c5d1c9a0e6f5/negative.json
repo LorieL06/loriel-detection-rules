@@ -1,0 +1,20 @@
+[
+  {
+    "timestamp": "2026-12-22T09:00:00Z",
+    "EventID": 1,
+    "Image": "C:\\Windows\\System32\\schtasks.exe",
+    "CommandLine": "schtasks /query /tn Updater /fo LIST",
+    "ParentImage": "C:\\Windows\\explorer.exe",
+    "User": "CORP\\ayse.yilmaz",
+    "OriginalFileName": "schtasks.exe"
+  },
+  {
+    "timestamp": "2026-12-22T09:00:15Z",
+    "EventID": 1,
+    "Image": "C:\\Windows\\System32\\schtasks.exe",
+    "CommandLine": "schtasks /create /tn Backup /tr \"C:\\Program Files\\Veeam\\backup.exe\" /sc daily /st 02:00",
+    "ParentImage": "C:\\Windows\\explorer.exe",
+    "User": "CORP\\ayse.yilmaz",
+    "OriginalFileName": "schtasks.exe"
+  }
+]

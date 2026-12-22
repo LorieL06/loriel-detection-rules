@@ -1,0 +1,1 @@
+(url.path:(*.php OR *.jsp OR *.jspx OR *.asp OR *.aspx OR *.ashx)) AND (url.query:(*cmd\=* OR *exec\=* OR *command\=* OR *shell\=*)) AND (url.query:(*whoami* OR *uname* OR *ipconfig* OR *ifconfig* OR *net%20user* OR *net\+user* OR *cat%20\/etc\/passwd* OR *\=id*))

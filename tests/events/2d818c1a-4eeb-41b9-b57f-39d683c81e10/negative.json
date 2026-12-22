@@ -1,0 +1,23 @@
+[
+  {
+    "timestamp": "2026-12-22T09:00:00Z",
+    "Image": "/usr/sbin/usermod",
+    "CommandLine": "usermod -s /bin/bash alice",
+    "User": "root",
+    "ParentImage": "/usr/bin/bash"
+  },
+  {
+    "timestamp": "2026-12-22T09:00:04Z",
+    "Image": "/usr/sbin/usermod",
+    "CommandLine": "usermod -aG docker alice",
+    "User": "root",
+    "ParentImage": "/usr/bin/bash"
+  },
+  {
+    "timestamp": "2026-12-22T09:00:08Z",
+    "Image": "/usr/sbin/useradd",
+    "CommandLine": "useradd -m -G sudo tempuser",
+    "User": "root",
+    "ParentImage": "/usr/bin/bash"
+  }
+]

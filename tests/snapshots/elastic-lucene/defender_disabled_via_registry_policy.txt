@@ -1,0 +1,1 @@
+registry.path:*\\Policies\\Microsoft\\Windows\ Defender* AND (registry.path:(*\\DisableAntiSpyware OR *\\DisableAntiVirus OR *\\DisableRealtimeMonitoring OR *\\DisableBehaviorMonitoring)) AND registry.data.strings:1

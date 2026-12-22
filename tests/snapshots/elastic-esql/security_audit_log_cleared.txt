@@ -1,0 +1,1 @@
+from * metadata _id, _index, _version | where to_lower(`winlog.channel`)=="security" and `event.code`=="1102" and to_lower(`winlog.provider_name`)=="microsoft-windows-eventlog"

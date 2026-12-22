@@ -1,0 +1,16 @@
+[
+  {
+    "timestamp": "2026-12-22T09:00:00Z",
+    "Image": "/usr/sbin/usermod",
+    "CommandLine": "usermod -aG sudo backup2",
+    "User": "root",
+    "ParentImage": "/usr/bin/bash"
+  },
+  {
+    "timestamp": "2026-12-22T09:00:09Z",
+    "Image": "/usr/bin/gpasswd",
+    "CommandLine": "gpasswd -a deploy wheel",
+    "User": "root",
+    "ParentImage": "/usr/bin/bash"
+  }
+]

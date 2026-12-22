@@ -1,0 +1,18 @@
+[
+  {
+    "timestamp": "2026-12-22T09:00:00Z",
+    "EventID": 13,
+    "EventType": "SetValue",
+    "Image": "C:\\Windows\\System32\\reg.exe",
+    "TargetObject": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows Defender\\DisableAntiSpyware",
+    "Details": "DWORD (0x00000000)"
+  },
+  {
+    "timestamp": "2026-12-22T09:00:01Z",
+    "EventID": 13,
+    "EventType": "SetValue",
+    "Image": "C:\\Windows\\System32\\reg.exe",
+    "TargetObject": "HKLM\\SOFTWARE\\Microsoft\\Windows Defender\\Features\\TamperProtection",
+    "Details": "DWORD (0x00000005)"
+  }
+]

@@ -1,0 +1,1 @@
+from * metadata _id, _index, _version | where to_lower(`winlog.channel`)=="security" and `event.code`=="4720" and not ends_with(`winlog.event_data.TargetUserName`, "$")

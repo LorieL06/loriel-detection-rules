@@ -1,0 +1,23 @@
+[
+  {
+    "timestamp": "2026-12-22T09:00:00Z",
+    "Image": "/usr/bin/bash",
+    "CommandLine": "bash -c \"history -c && unset HISTFILE\"",
+    "User": "root",
+    "ParentImage": "/usr/bin/bash"
+  },
+  {
+    "timestamp": "2026-12-22T09:00:02Z",
+    "Image": "/usr/bin/rm",
+    "CommandLine": "rm -f /root/.bash_history",
+    "User": "root",
+    "ParentImage": "/usr/bin/bash"
+  },
+  {
+    "timestamp": "2026-12-22T09:00:04Z",
+    "Image": "/usr/bin/ln",
+    "CommandLine": "ln -sf /dev/null /home/ubuntu/.bash_history",
+    "User": "ubuntu",
+    "ParentImage": "/usr/bin/bash"
+  }
+]

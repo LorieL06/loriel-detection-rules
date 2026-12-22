@@ -1,0 +1,1 @@
+CommandLine="*Set-MpPreference*" (CommandLine IN ("*-DisableRealtimeMonitoring*", "*-DisableBehaviorMonitoring*", "*-DisableIOAVProtection*", "*-DisableScriptScanning*", "*-DisableBlockAtFirstSeen*")) NOT CommandLine="*$false*"

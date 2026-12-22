@@ -1,0 +1,1 @@
+type="PATH" (name IN ("/etc/cron*", "/var/spool/cron*", "/etc/anacrontab*")) (nametype IN ("CREATE", "NORMAL"))

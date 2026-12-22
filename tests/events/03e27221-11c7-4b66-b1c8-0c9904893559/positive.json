@@ -1,0 +1,9 @@
+[
+  {
+    "timestamp": "2026-12-22T09:00:00Z",
+    "EventID": 1102,
+    "Provider_Name": "Microsoft-Windows-Eventlog",
+    "SubjectUserName": "ayse.yilmaz",
+    "SubjectDomainName": "CORP"
+  }
+]

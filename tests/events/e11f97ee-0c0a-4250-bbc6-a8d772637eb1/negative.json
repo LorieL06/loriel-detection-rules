@@ -1,0 +1,29 @@
+[
+  {
+    "timestamp": "2026-12-22T09:00:00Z",
+    "c-ip": "203.0.113.40",
+    "cs-method": "GET",
+    "cs-uri-stem": "/search",
+    "cs-uri-query": "q=selection+of+union+jackets",
+    "sc-status": 200,
+    "cs-user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
+  },
+  {
+    "timestamp": "2026-12-22T09:00:01Z",
+    "c-ip": "203.0.113.40",
+    "cs-method": "GET",
+    "cs-uri-stem": "/products.php",
+    "cs-uri-query": "id=42",
+    "sc-status": 200,
+    "cs-user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
+  },
+  {
+    "timestamp": "2026-12-22T09:00:02Z",
+    "c-ip": "203.0.113.40",
+    "cs-method": "GET",
+    "cs-uri-stem": "/blog",
+    "cs-uri-query": "q=sleep+tips",
+    "sc-status": 200,
+    "cs-user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
+  }
+]

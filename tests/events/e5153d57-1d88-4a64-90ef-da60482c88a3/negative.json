@@ -1,0 +1,23 @@
+[
+  {
+    "timestamp": "2026-12-22T09:00:00Z",
+    "EventID": 10,
+    "SourceImage": "C:\\Windows\\System32\\wininit.exe",
+    "TargetImage": "C:\\Windows\\System32\\lsass.exe",
+    "GrantedAccess": "0x1fffff"
+  },
+  {
+    "timestamp": "2026-12-22T09:00:05Z",
+    "EventID": 10,
+    "SourceImage": "C:\\ProgramData\\Microsoft\\Windows Defender\\Platform\\4.18.24090.11-0\\MsMpEng.exe",
+    "TargetImage": "C:\\Windows\\System32\\lsass.exe",
+    "GrantedAccess": "0x1410"
+  },
+  {
+    "timestamp": "2026-12-22T09:00:09Z",
+    "EventID": 10,
+    "SourceImage": "C:\\Windows\\System32\\svchost.exe",
+    "TargetImage": "C:\\Windows\\System32\\lsass.exe",
+    "GrantedAccess": "0x1000"
+  }
+]

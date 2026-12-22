@@ -1,0 +1,1 @@
+(process.command_line:*Set\-MpPreference* AND (process.command_line:(*\-DisableRealtimeMonitoring* OR *\-DisableBehaviorMonitoring* OR *\-DisableIOAVProtection* OR *\-DisableScriptScanning* OR *\-DisableBlockAtFirstSeen*))) AND (NOT process.command_line:*$false*)

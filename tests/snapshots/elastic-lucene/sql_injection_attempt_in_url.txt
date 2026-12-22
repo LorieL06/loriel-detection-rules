@@ -1,0 +1,1 @@
+url.query:(*'\ or\ 1\=1* OR *%27%20or%201\=1* OR *'\ or\ '1'\='1* OR *union\ select* OR *union\ all\ select* OR *union\+select* OR *union%20select* OR *union%20all%20select* OR *information_schema* OR *sleep\(* OR *benchmark\(* OR *waitfor%20delay* OR *waitfor\ delay* OR *extractvalue\(* OR *updatexml\(* OR *@@version*)

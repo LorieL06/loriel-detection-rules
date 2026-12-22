@@ -1,0 +1,2 @@
+(Image IN ("*\\powershell.exe", "*\\pwsh.exe") OR OriginalFileName IN ("PowerShell.EXE", "pwsh.dll")) (CommandLine IN ("* -e *", "* -ec *", "* -en *", "* -enc *", "* -encodedcommand *"))
+| regex CommandLine="[A-Za-z0-9+/]{40,}={0,2}"

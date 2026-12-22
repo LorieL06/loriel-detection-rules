@@ -1,0 +1,13 @@
+[
+  {
+    "timestamp": "2026-12-22T09:00:00Z",
+    "EventID": 104,
+    "Provider_Name": "Microsoft-Windows-Eventlog",
+    "Channel": "System"
+  },
+  {
+    "timestamp": "2026-12-22T09:00:03Z",
+    "EventID": 4624,
+    "Provider_Name": "Microsoft-Windows-Security-Auditing"
+  }
+]

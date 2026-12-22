@@ -1,0 +1,23 @@
+[
+  {
+    "timestamp": "2026-12-22T09:00:00Z",
+    "Image": "/usr/bin/cat",
+    "CommandLine": "cat /root/.bash_history",
+    "User": "root",
+    "ParentImage": "/usr/bin/bash"
+  },
+  {
+    "timestamp": "2026-12-22T09:00:02Z",
+    "Image": "/usr/bin/rm",
+    "CommandLine": "rm -rf /tmp/build",
+    "User": "deploy",
+    "ParentImage": "/usr/bin/bash"
+  },
+  {
+    "timestamp": "2026-12-22T09:00:04Z",
+    "Image": "/usr/bin/ln",
+    "CommandLine": "ln -s /opt/app/current /srv/app",
+    "User": "deploy",
+    "ParentImage": "/usr/bin/bash"
+  }
+]

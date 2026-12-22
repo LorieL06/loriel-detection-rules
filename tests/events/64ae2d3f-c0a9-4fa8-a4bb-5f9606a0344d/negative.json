@@ -1,0 +1,29 @@
+[
+  {
+    "timestamp": "2026-12-22T09:00:00Z",
+    "c-ip": "203.0.113.40",
+    "cs-method": "GET",
+    "cs-uri-stem": "/index.php",
+    "cs-uri-query": "page=home",
+    "sc-status": 200,
+    "cs-user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
+  },
+  {
+    "timestamp": "2026-12-22T09:00:02Z",
+    "c-ip": "203.0.113.40",
+    "cs-method": "GET",
+    "cs-uri-stem": "/admin/run.php",
+    "cs-uri-query": "cmd=status",
+    "sc-status": 200,
+    "cs-user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
+  },
+  {
+    "timestamp": "2026-12-22T09:00:04Z",
+    "c-ip": "203.0.113.40",
+    "cs-method": "GET",
+    "cs-uri-stem": "/api/whoami",
+    "cs-uri-query": "format=json",
+    "sc-status": 200,
+    "cs-user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
+  }
+]

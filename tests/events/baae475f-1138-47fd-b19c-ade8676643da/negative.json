@@ -1,0 +1,20 @@
+[
+  {
+    "timestamp": "2026-12-22T09:00:00Z",
+    "EventID": 7045,
+    "Provider_Name": "Service Control Manager",
+    "ServiceName": "MozillaMaintenance",
+    "ImagePath": "\"C:\\Program Files\\Mozilla Maintenance Service\\maintenanceservice.exe\"",
+    "StartType": "auto start",
+    "AccountName": "LocalSystem"
+  },
+  {
+    "timestamp": "2026-12-22T09:00:05Z",
+    "EventID": 7036,
+    "Provider_Name": "Service Control Manager",
+    "ServiceName": "Spooler",
+    "ImagePath": "C:\\ProgramData\\vendor\\agent.exe",
+    "StartType": "auto start",
+    "AccountName": "LocalSystem"
+  }
+]

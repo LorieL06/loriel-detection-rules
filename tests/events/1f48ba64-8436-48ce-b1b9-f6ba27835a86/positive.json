@@ -1,0 +1,20 @@
+[
+  {
+    "timestamp": "2026-12-22T09:00:00Z",
+    "EventID": 1,
+    "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "CommandLine": "powershell.exe -nop -w hidden -enc SQBFAFgAIAAoAE4AZQB3AC0ATwBiAGoAZQBjAHQAIABOAGUAdAAuAFcAZQBiAEMAbABpAGUAbgB0ACkA",
+    "ParentImage": "C:\\Windows\\explorer.exe",
+    "User": "CORP\\ayse.yilmaz",
+    "OriginalFileName": "PowerShell.EXE"
+  },
+  {
+    "timestamp": "2026-12-22T09:00:30Z",
+    "EventID": 1,
+    "Image": "C:\\Program Files\\PowerShell\\7\\pwsh.exe",
+    "CommandLine": "pwsh -NoProfile -EncodedCommand JABjAGwAaQBlAG4AdAAgAD0AIABOAGUAdwAtAE8AYgBqAGUAYwB0ACAAUwB5AHMAdABlAG0A",
+    "ParentImage": "C:\\Windows\\explorer.exe",
+    "User": "CORP\\ayse.yilmaz",
+    "OriginalFileName": "pwsh.dll"
+  }
+]

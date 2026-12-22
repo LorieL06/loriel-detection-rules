@@ -1,0 +1,1 @@
+(url.path:(*..\/* OR *..%2f* OR *%2e%2e\/* OR *%2e%2e%2f* OR *..%5c* OR *%252e%252e* OR *\/etc\/passwd* OR *\/etc\/shadow* OR *win.ini*)) OR (url.query:(*..\/* OR *..%2f* OR *%2e%2e\/* OR *%2e%2e%2f* OR *..%5c* OR *%252e%252e* OR *\/etc\/passwd* OR *\/etc\/shadow* OR *win.ini*))

@@ -1,0 +1,1 @@
+from * metadata _id, _index, _version | where to_lower(`type`)=="path" and (starts_with(to_lower(`name`), "/etc/cron") or starts_with(to_lower(`name`), "/var/spool/cron") or starts_with(to_lower(`name`), "/etc/anacrontab")) and (to_lower(`nametype`) in ("create", "normal"))

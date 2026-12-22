@@ -1,0 +1,16 @@
+[
+  {
+    "timestamp": "2026-12-22T09:00:00Z",
+    "type": "PATH",
+    "name": "/etc/sudo.conf",
+    "nametype": "NORMAL",
+    "key": "sudoers"
+  },
+  {
+    "timestamp": "2026-12-22T09:00:02Z",
+    "type": "PATH",
+    "name": "/etc/sudoers.d/",
+    "nametype": "PARENT",
+    "key": "sudoers"
+  }
+]

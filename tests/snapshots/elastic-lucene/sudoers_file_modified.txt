@@ -1,0 +1,1 @@
+(type:PATH AND (nametype:(CREATE OR NORMAL OR DELETE))) AND (name:(\/etc\/sudoers OR \/etc\/sudoers.d\/*))

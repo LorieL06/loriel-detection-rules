@@ -1,0 +1,1 @@
+type:PATH AND (name:(\/etc\/cron* OR \/var\/spool\/cron* OR \/etc\/anacrontab*)) AND (nametype:(CREATE OR NORMAL))

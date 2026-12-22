@@ -1,0 +1,1 @@
+from * metadata _id, _index, _version | where to_lower(`winlog.channel`)=="security" and `event.code`=="4732" and (to_lower(`winlog.event_data.TargetSid`)=="s-1-5-32-544" or to_lower(`winlog.event_data.TargetUserName`) in ("administrators", "administratörler"))

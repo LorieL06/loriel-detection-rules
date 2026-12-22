@@ -1,0 +1,1 @@
+uri_query IN ("*<script*", "*%3Cscript*", "*<svg*", "*%3Csvg*", "*javascript:*", "*onerror=*", "*onload=*", "*alert(*", "*document.cookie*")

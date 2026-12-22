@@ -1,0 +1,1 @@
+type="PATH" (nametype IN ("CREATE", "NORMAL", "DELETE")) (name IN ("/etc/sudoers", "/etc/sudoers.d/*"))

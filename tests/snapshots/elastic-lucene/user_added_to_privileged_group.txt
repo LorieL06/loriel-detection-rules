@@ -1,0 +1,1 @@
+(process.executable:(*\/usermod OR *\/gpasswd)) AND (process.command_line:(*\ sudo* OR *\ wheel* OR *\ adm* OR *\ root*))

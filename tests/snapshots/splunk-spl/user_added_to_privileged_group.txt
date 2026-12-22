@@ -1,0 +1,1 @@
+(Image IN ("*/usermod", "*/gpasswd")) (CommandLine IN ("* sudo*", "* wheel*", "* adm*", "* root*"))

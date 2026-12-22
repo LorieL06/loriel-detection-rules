@@ -1,0 +1,1 @@
+(process.command_line:(*history\ \-c* OR *unset\ HISTFILE* OR *HISTFILE\=\/dev\/null* OR *HISTSIZE\=0* OR *HISTFILESIZE\=0*)) OR ((process.executable:(*\/rm OR *\/shred OR *\/truncate)) AND (process.command_line:(*.bash_history* OR *.zsh_history*))) OR (process.executable:*\/ln AND (process.command_line:*\/dev\/null* AND process.command_line:*_history*))

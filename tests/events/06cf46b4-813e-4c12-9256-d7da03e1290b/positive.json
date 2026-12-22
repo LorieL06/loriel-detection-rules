@@ -1,0 +1,29 @@
+[
+  {
+    "timestamp": "2026-12-22T09:00:00Z",
+    "c-ip": "203.0.113.40",
+    "cs-method": "GET",
+    "cs-uri-stem": "/static/../../../../etc/passwd",
+    "cs-uri-query": "-",
+    "sc-status": 400,
+    "cs-user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
+  },
+  {
+    "timestamp": "2026-12-22T09:00:01Z",
+    "c-ip": "203.0.113.40",
+    "cs-method": "GET",
+    "cs-uri-stem": "/download.php",
+    "cs-uri-query": "file=..%2f..%2f..%2fwindows%2fwin.ini",
+    "sc-status": 200,
+    "cs-user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
+  },
+  {
+    "timestamp": "2026-12-22T09:00:02Z",
+    "c-ip": "203.0.113.40",
+    "cs-method": "GET",
+    "cs-uri-stem": "/download",
+    "cs-uri-query": "path=%252e%252e%252fetc%252fpasswd",
+    "sc-status": 200,
+    "cs-user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
+  }
+]

@@ -1,0 +1,1 @@
+(Image="*\\schtasks.exe" OR OriginalFileName="schtasks.exe") CommandLine="* /create *" (CommandLine IN ("*powershell*", "*cmd /c*", "*cmd.exe /c*", "*mshta*", "*rundll32*", "*regsvr32*", "*http://*", "*https://*", "*AppData\\Roaming*", "*AppData\\Local\\Temp*", "*\\Users\\Public*", "*\\Windows\\Temp*"))

@@ -1,0 +1,17 @@
+[
+  {
+    "timestamp": "2026-12-22T09:00:00Z",
+    "EventID": 4732,
+    "TargetUserName": "Administrators",
+    "MemberSid": "S-1-5-21-3623811015-3361044348-30300820-1105",
+    "SubjectUserName": "helpdesk01",
+    "TargetSid": "S-1-5-32-544"
+  },
+  {
+    "timestamp": "2026-12-22T09:01:00Z",
+    "EventID": 4732,
+    "TargetUserName": "Administratörler",
+    "MemberSid": "S-1-5-21-3623811015-3361044348-30300820-1105",
+    "SubjectUserName": "helpdesk01"
+  }
+]

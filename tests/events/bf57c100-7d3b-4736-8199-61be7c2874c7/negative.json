@@ -1,0 +1,16 @@
+[
+  {
+    "timestamp": "2026-12-22T09:00:00Z",
+    "type": "PATH",
+    "name": "/etc/ld.so.conf",
+    "nametype": "NORMAL",
+    "key": "preload"
+  },
+  {
+    "timestamp": "2026-12-22T09:00:01Z",
+    "type": "PATH",
+    "name": "/etc/ld.so.cache",
+    "nametype": "NORMAL",
+    "key": "preload"
+  }
+]

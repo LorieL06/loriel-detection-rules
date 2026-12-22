@@ -1,0 +1,26 @@
+[
+  {
+    "timestamp": "2026-12-22T09:00:00Z",
+    "EventID": 1,
+    "Image": "C:\\Windows\\System32\\vssadmin.exe",
+    "CommandLine": "vssadmin.exe delete shadows /all /quiet",
+    "ParentImage": "C:\\Windows\\explorer.exe",
+    "User": "CORP\\ayse.yilmaz"
+  },
+  {
+    "timestamp": "2026-12-22T09:00:02Z",
+    "EventID": 1,
+    "Image": "C:\\Windows\\System32\\wbem\\wmic.exe",
+    "CommandLine": "wmic.exe shadowcopy delete /nointeractive",
+    "ParentImage": "C:\\Windows\\explorer.exe",
+    "User": "CORP\\ayse.yilmaz"
+  },
+  {
+    "timestamp": "2026-12-22T09:00:04Z",
+    "EventID": 1,
+    "Image": "C:\\Windows\\System32\\wbadmin.exe",
+    "CommandLine": "wbadmin delete catalog -quiet",
+    "ParentImage": "C:\\Windows\\explorer.exe",
+    "User": "CORP\\ayse.yilmaz"
+  }
+]

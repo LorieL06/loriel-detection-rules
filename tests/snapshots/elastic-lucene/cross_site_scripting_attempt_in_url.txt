@@ -1,0 +1,1 @@
+url.query:(*\<script* OR *%3Cscript* OR *\<svg* OR *%3Csvg* OR *javascript\:* OR *onerror\=* OR *onload\=* OR *alert\(* OR *document.cookie*)

@@ -1,0 +1,40 @@
+{
+  "query": {
+    "bool": {
+      "must": [
+        {
+          "query_string": {
+            "query": "(winlog.channel:Security AND ((event.code:4625 AND (winlog.event_data.LogonType:(3 OR 10))) AND (NOT (source.ip:(\\- OR 127.0.0.1 OR \\:\\:1)))))",
+            "analyze_wildcard": true
+          }
+        },
+        {
+          "range": {
+            "@timestamp": {
+              "gte": "now-300s"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "aggs": {
+    "by_source.ip": {
+      "terms": {
+        "field": "source.ip",
+        "size": 10000
+      },
+      "aggs": {
+        "count_check": {
+          "bucket_selector": {
+            "buckets_path": {
+              "count": "_count"
+            },
+            "script": "params.count >= 10"
+          }
+        }
+      }
+    }
+  },
+  "size": 0
+}
