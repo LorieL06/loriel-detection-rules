@@ -1,0 +1,62 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  rules:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements*.txt
+
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-dev.txt
+
+      - name: YAML parses
+        run: |
+          python - <<'PY'
+          import pathlib, sys, yaml
+          files = sorted(pathlib.Path(".").glob("rules/**/*.yml")) + sorted(pathlib.Path(".github").rglob("*.yml"))
+          bad = []
+          for path in files:
+              try:
+                  list(yaml.safe_load_all(path.read_text(encoding="utf-8")))
+              except yaml.YAMLError as error:
+                  bad.append(f"{path}: {error}")
+          print(f"{len(files)} yaml files checked")
+          if bad:
+              print("\n".join(bad))
+              sys.exit(1)
+          PY
+
+      - name: Ruff
+        run: |
+          ruff check .
+          ruff format --check .
+
+      - name: Pytest
+        run: pytest -v
+
+      - name: Convert
+        run: |
+          python -m tools.convert --backend splunk --out build/
+          python -m tools.convert --backend elastic --out build/
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: converted-queries
+          path: build/
+          if-no-files-found: error
