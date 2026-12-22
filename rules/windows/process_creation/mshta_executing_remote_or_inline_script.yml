@@ -1,0 +1,30 @@
+title: Mshta Executing Remote Or Inline Script
+id: 922c6482-66f9-4e52-b63d-7d3eb072a4f7
+status: test
+description: |
+    mshta.exe runs an HTA from a URL or an inline javascript or vbscript payload. Seen a lot in
+    phishing chains that start from a shortcut or an ISO file.
+author: Bora Dogan
+date: 2026-12-22
+references:
+    - https://attack.mitre.org/techniques/T1218/005/
+tags:
+    - attack.defense-evasion
+    - attack.t1218.005
+logsource:
+    product: windows
+    category: process_creation
+detection:
+    selection_image:
+        - Image|endswith: '\mshta.exe'
+        - OriginalFileName: 'MSHTA.EXE'
+    selection_payload:
+        CommandLine|contains:
+            - 'http://'
+            - 'https://'
+            - 'javascript:'
+            - 'vbscript:'
+    condition: all of selection_*
+falsepositives:
+    - Old internal tools built as HTA applications that load from an intranet URL
+level: high

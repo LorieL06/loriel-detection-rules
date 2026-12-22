@@ -1,0 +1,58 @@
+title: Failed Network Or RDP Logon
+id: 73fcb416-699a-43f7-ac47-018860d7338d
+name: win_failed_network_or_rdp_logon
+status: test
+description: |
+    Single failed logon of type 10 (RemoteInteractive) or type 3 (Network). RDP with NLA logs failed
+    attempts as type 3, so both are kept. Used as the base event for the brute force correlation.
+author: Bora Dogan
+date: 2026-12-22
+references:
+    - https://attack.mitre.org/techniques/T1110/001/
+tags:
+    - attack.credential-access
+    - attack.t1110.001
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 4625
+        LogonType:
+            - 3
+            - 10
+    filter_main_local:
+        IpAddress:
+            - '-'
+            - '127.0.0.1'
+            - '::1'
+    condition: selection and not filter_main_local
+falsepositives:
+    - Users mistyping their password
+level: low
+---
+title: RDP Brute Force Via Failed Logons
+id: 767c76e6-e779-4462-be91-aa19d894fd59
+status: test
+description: |
+    Ten or more failed network or RDP logons from the same source IP inside five minutes. Typical for
+    password guessing against exposed RDP, which is still one of the top ransomware entry points.
+author: Bora Dogan
+date: 2026-12-22
+references:
+    - https://attack.mitre.org/techniques/T1110/001/
+tags:
+    - attack.credential-access
+    - attack.t1110.001
+correlation:
+    type: event_count
+    rules:
+        - win_failed_network_or_rdp_logon
+    group-by:
+        - IpAddress
+    timespan: 5m
+    condition:
+        gte: 10
+falsepositives:
+    - A service account with an expired password retrying from one server
+level: high

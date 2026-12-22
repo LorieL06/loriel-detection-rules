@@ -1,0 +1,32 @@
+title: Certutil Remote File Download
+id: 64e7102d-c50c-4c0f-8b8a-364c01880466
+status: test
+description: |
+    certutil.exe is used with urlcache or verifyctl to pull a file from a URL. A classic living off
+    the land download when PowerShell is watched closely.
+author: Bora Dogan
+date: 2026-12-22
+references:
+    - https://attack.mitre.org/techniques/T1105/
+tags:
+    - attack.command-and-control
+    - attack.t1105
+logsource:
+    product: windows
+    category: process_creation
+detection:
+    selection_image:
+        - Image|endswith: '\certutil.exe'
+        - OriginalFileName: 'CertUtil.exe'
+    selection_flag:
+        CommandLine|contains:
+            - 'urlcache'
+            - 'verifyctl'
+    selection_url:
+        CommandLine|contains:
+            - 'http://'
+            - 'https://'
+    condition: all of selection_*
+falsepositives:
+    - Certificate revocation list checks run by hand, they do not use urlcache with a URL in most cases
+level: high

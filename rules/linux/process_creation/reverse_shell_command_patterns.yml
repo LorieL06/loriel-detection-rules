@@ -1,0 +1,52 @@
+title: Reverse Shell Command Patterns
+id: 291b9e74-2381-4ce2-aeee-65374691df70
+status: test
+description: |
+    Command lines that open an interactive shell back to a remote host: bash /dev/tcp redirects,
+    netcat with -e or -c, socat exec plus tcp, and python or perl socket one liners.
+author: Bora Dogan
+date: 2026-12-22
+references:
+    - https://attack.mitre.org/techniques/T1059/004/
+tags:
+    - attack.execution
+    - attack.t1059.004
+logsource:
+    product: linux
+    category: process_creation
+detection:
+    selection_dev_tcp:
+        CommandLine|contains:
+            - '/dev/tcp/'
+            - '/dev/udp/'
+    selection_netcat:
+        Image|endswith:
+            - '/nc'
+            - '/ncat'
+            - '/netcat'
+            - '/nc.traditional'
+        CommandLine|contains:
+            - ' -e /bin/sh'
+            - ' -e /bin/bash'
+            - ' -c /bin/sh'
+            - ' -c /bin/bash'
+            - ' -e sh'
+            - ' -e bash'
+    selection_socat:
+        Image|endswith: '/socat'
+        CommandLine|contains|all:
+            - 'exec:'
+            - 'tcp'
+    selection_script_socket:
+        CommandLine|contains|all:
+            - 'socket'
+            - 'connect('
+        CommandLine|contains:
+            - 'subprocess'
+            - 'pty.spawn'
+            - 'os.dup2'
+            - 'exec('
+    condition: 1 of selection_*
+falsepositives:
+    - Pentest or red team exercises, confirm the engagement window
+level: high

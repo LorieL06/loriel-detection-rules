@@ -1,0 +1,31 @@
+title: Defender Disabled Via Registry Policy
+id: 9c0538c5-fb50-440d-b25f-777db128544b
+status: test
+description: |
+    A Windows Defender policy value that turns protection off is set to 1 under the Policies key.
+    Same goal as Set-MpPreference but survives reboots and is often pushed by malware scripts.
+author: Bora Dogan
+date: 2026-12-22
+references:
+    - https://attack.mitre.org/techniques/T1562/001/
+    - https://attack.mitre.org/techniques/T1112/
+tags:
+    - attack.defense-evasion
+    - attack.t1562.001
+    - attack.t1112
+logsource:
+    product: windows
+    category: registry_set
+detection:
+    selection:
+        TargetObject|contains: '\Policies\Microsoft\Windows Defender'
+        TargetObject|endswith:
+            - '\DisableAntiSpyware'
+            - '\DisableAntiVirus'
+            - '\DisableRealtimeMonitoring'
+            - '\DisableBehaviorMonitoring'
+        Details: 'DWORD (0x00000001)'
+    condition: selection
+falsepositives:
+    - Group Policy that disables Defender because another AV product is deployed
+level: high

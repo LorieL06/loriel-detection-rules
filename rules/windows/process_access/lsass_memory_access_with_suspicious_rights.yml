@@ -1,0 +1,38 @@
+title: LSASS Memory Access With Suspicious Rights
+id: e5153d57-1d88-4a64-90ef-da60482c88a3
+status: test
+description: |
+    A process opened lsass.exe with access masks that allow reading its memory. Mimikatz, procdump,
+    comsvcs.dll MiniDump and most credential dumpers ask for one of these masks.
+author: Bora Dogan
+date: 2026-12-22
+references:
+    - https://attack.mitre.org/techniques/T1003/001/
+tags:
+    - attack.credential-access
+    - attack.t1003.001
+logsource:
+    product: windows
+    category: process_access
+detection:
+    selection:
+        TargetImage|endswith: '\lsass.exe'
+        GrantedAccess:
+            - '0x1010'
+            - '0x1410'
+            - '0x1438'
+            - '0x143a'
+            - '0x1fffff'
+    filter_main_os:
+        SourceImage:
+            - 'C:\Windows\System32\wininit.exe'
+            - 'C:\Windows\System32\csrss.exe'
+            - 'C:\Windows\System32\lsm.exe'
+            - 'C:\Windows\System32\wbem\WmiPrvSE.exe'
+    filter_main_defender:
+        SourceImage|startswith: 'C:\ProgramData\Microsoft\Windows Defender\Platform'
+        SourceImage|endswith: '\MsMpEng.exe'
+    condition: selection and not 1 of filter_main_*
+falsepositives:
+    - EDR and backup agents that read LSASS, add their exact paths as filters after review
+level: high

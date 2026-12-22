@@ -1,0 +1,32 @@
+title: Cron File Written
+id: 3a8c9104-b2e7-4fc3-b680-76ddccedaa54
+status: test
+description: |
+    auditd PATH record for a create or write on crontab, cron.d, the periodic cron folders or user
+    crontabs in /var/spool/cron. Needs a watch rule such as -w /etc/cron.d -p wa.
+author: Bora Dogan
+date: 2026-12-22
+references:
+    - https://attack.mitre.org/techniques/T1053/003/
+tags:
+    - attack.persistence
+    - attack.execution
+    - attack.t1053.003
+logsource:
+    product: linux
+    service: auditd
+detection:
+    selection:
+        type: 'PATH'
+        name|startswith:
+            - '/etc/cron'
+            - '/var/spool/cron'
+            - '/etc/anacrontab'
+        nametype:
+            - 'CREATE'
+            - 'NORMAL'
+    condition: selection
+falsepositives:
+    - Package updates that drop files into /etc/cron.daily
+    - Admins editing crontabs with crontab -e
+level: medium

@@ -1,0 +1,44 @@
+title: Webshell Command Execution Request
+id: 64ae2d3f-c0a9-4fa8-a4bb-5f9606a0344d
+status: test
+description: |
+    Request to a server side script with a command style parameter that carries a recon command such as
+    whoami, id, uname or ipconfig. Typical first commands an attacker sends to a fresh webshell.
+author: Bora Dogan
+date: 2026-12-22
+references:
+    - https://attack.mitre.org/techniques/T1505/003/
+tags:
+    - attack.persistence
+    - attack.t1505.003
+logsource:
+    category: webserver
+detection:
+    selection_script:
+        cs-uri-stem|endswith:
+            - '.php'
+            - '.jsp'
+            - '.jspx'
+            - '.asp'
+            - '.aspx'
+            - '.ashx'
+    selection_param:
+        cs-uri-query|contains:
+            - 'cmd='
+            - 'exec='
+            - 'command='
+            - 'shell='
+    selection_recon:
+        cs-uri-query|contains:
+            - 'whoami'
+            - 'uname'
+            - 'ipconfig'
+            - 'ifconfig'
+            - 'net%20user'
+            - 'net+user'
+            - 'cat%20/etc/passwd'
+            - '=id'
+    condition: all of selection_*
+falsepositives:
+    - Internal admin panels that run diagnostics through a web page
+level: high

@@ -1,0 +1,29 @@
+title: LD Preload Config Modified
+id: bf57c100-7d3b-4736-8199-61be7c2874c7
+status: test
+description: |
+    auditd PATH record for /etc/ld.so.preload. Any library listed there is loaded into every dynamic
+    binary, which userland rootkits use to hide files and processes.
+author: Bora Dogan
+date: 2026-12-22
+references:
+    - https://attack.mitre.org/techniques/T1574/006/
+tags:
+    - attack.persistence
+    - attack.privilege-escalation
+    - attack.defense-evasion
+    - attack.t1574.006
+logsource:
+    product: linux
+    service: auditd
+detection:
+    selection:
+        type: 'PATH'
+        name: '/etc/ld.so.preload'
+        nametype:
+            - 'CREATE'
+            - 'NORMAL'
+    condition: selection
+falsepositives:
+    - Very rare, a few performance or memory debugging libraries use it
+level: high

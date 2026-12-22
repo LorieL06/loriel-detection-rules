@@ -1,0 +1,41 @@
+title: Shell History Tampering
+id: fd42b319-d2d6-4dfc-a87f-e91e9afdcb64
+status: test
+description: |
+    Shell history is cleared, disabled or pointed to /dev/null. Attackers do this so the commands they
+    ran on a compromised host are not left in .bash_history or .zsh_history.
+author: Bora Dogan
+date: 2026-12-22
+references:
+    - https://attack.mitre.org/techniques/T1070/003/
+tags:
+    - attack.defense-evasion
+    - attack.t1070.003
+logsource:
+    product: linux
+    category: process_creation
+detection:
+    selection_env:
+        CommandLine|contains:
+            - 'history -c'
+            - 'unset HISTFILE'
+            - 'HISTFILE=/dev/null'
+            - 'HISTSIZE=0'
+            - 'HISTFILESIZE=0'
+    selection_delete:
+        Image|endswith:
+            - '/rm'
+            - '/shred'
+            - '/truncate'
+        CommandLine|contains:
+            - '.bash_history'
+            - '.zsh_history'
+    selection_symlink:
+        Image|endswith: '/ln'
+        CommandLine|contains|all:
+            - '/dev/null'
+            - '_history'
+    condition: 1 of selection_*
+falsepositives:
+    - Golden image build scripts that clean history before sealing the template
+level: medium

@@ -1,0 +1,39 @@
+title: Service Installed From Suspicious Path
+id: baae475f-1138-47fd-b19c-ade8676643da
+status: test
+description: |
+    A new service is installed (event 7045) and its binary lives in a user writable folder or the
+    image path is a shell one liner. PsExec style lateral movement and many backdoors look like this.
+author: Bora Dogan
+date: 2026-12-22
+references:
+    - https://attack.mitre.org/techniques/T1543/003/
+    - https://attack.mitre.org/techniques/T1569/002/
+tags:
+    - attack.persistence
+    - attack.privilege-escalation
+    - attack.t1543.003
+    - attack.execution
+    - attack.t1569.002
+logsource:
+    product: windows
+    service: system
+detection:
+    selection_event:
+        Provider_Name: 'Service Control Manager'
+        EventID: 7045
+    selection_path:
+        ImagePath|contains:
+            - '\AppData\Local\Temp'
+            - '\AppData\Roaming'
+            - '\Users\Public'
+            - '\Windows\Temp'
+            - '\ProgramData'
+            - 'powershell'
+            - 'cmd /c'
+            - 'cmd.exe /c'
+            - '%COMSPEC%'
+    condition: all of selection_*
+falsepositives:
+    - Vendor agents that install from ProgramData, baseline them per environment
+level: high

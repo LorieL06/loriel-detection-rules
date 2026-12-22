@@ -1,0 +1,25 @@
+title: Local User Account Created
+id: f7c13227-f42a-4d7c-b09f-4aa3315be020
+status: test
+description: |
+    Event 4720, a user account was created. Computer accounts ending with a dollar sign are left out.
+    Worth reviewing on servers and workstations where accounts should come from AD only.
+author: Bora Dogan
+date: 2026-12-22
+references:
+    - https://attack.mitre.org/techniques/T1136/001/
+tags:
+    - attack.persistence
+    - attack.t1136.001
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 4720
+    filter_main_machine_account:
+        TargetUserName|endswith: '$'
+    condition: selection and not filter_main_machine_account
+falsepositives:
+    - Legitimate account provisioning by IT
+level: medium

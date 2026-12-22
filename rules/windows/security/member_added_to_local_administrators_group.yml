@@ -1,0 +1,29 @@
+title: Member Added To Local Administrators Group
+id: e79eebc4-1797-4331-b9a2-6edc229e65c7
+status: test
+description: |
+    Event 4732 for the builtin Administrators group, matched by its well known SID or by name. The
+    Turkish group name is included because Turkish Windows builds localize it.
+author: Bora Dogan
+date: 2026-12-22
+references:
+    - https://attack.mitre.org/techniques/T1098/
+tags:
+    - attack.persistence
+    - attack.privilege-escalation
+    - attack.t1098
+logsource:
+    product: windows
+    service: security
+detection:
+    selection_event:
+        EventID: 4732
+    selection_group:
+        - TargetSid: 'S-1-5-32-544'
+        - TargetUserName:
+              - 'Administrators'
+              - 'Administratörler'
+    condition: all of selection_*
+falsepositives:
+    - Helpdesk onboarding a new admin, should match a ticket
+level: high

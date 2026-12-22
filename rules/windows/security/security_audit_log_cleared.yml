@@ -1,0 +1,24 @@
+title: Security Audit Log Cleared
+id: 03e27221-11c7-4b66-b1c8-0c9904893559
+status: test
+description: |
+    Event 1102 means the Security log was cleared. Attackers wipe it to remove logon and process
+    evidence, and it is rarely done on purpose on servers.
+author: Bora Dogan
+date: 2026-12-22
+references:
+    - https://attack.mitre.org/techniques/T1070/001/
+tags:
+    - attack.defense-evasion
+    - attack.t1070.001
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 1102
+        Provider_Name: 'Microsoft-Windows-Eventlog'
+    condition: selection
+falsepositives:
+    - Lab machines being reset
+level: high

@@ -1,0 +1,32 @@
+title: Defender Protection Disabled Via PowerShell
+id: 224f50ae-9c33-4c6a-8612-6317bcbe06be
+status: test
+description: |
+    Set-MpPreference is used to switch off real time, behavior, script or download scanning in
+    Microsoft Defender. Attackers do this before dropping tooling that Defender would catch.
+author: Bora Dogan
+date: 2026-12-22
+references:
+    - https://attack.mitre.org/techniques/T1562/001/
+tags:
+    - attack.defense-evasion
+    - attack.t1562.001
+logsource:
+    product: windows
+    category: process_creation
+detection:
+    selection_cmdlet:
+        CommandLine|contains: 'Set-MpPreference'
+    selection_switch:
+        CommandLine|contains:
+            - '-DisableRealtimeMonitoring'
+            - '-DisableBehaviorMonitoring'
+            - '-DisableIOAVProtection'
+            - '-DisableScriptScanning'
+            - '-DisableBlockAtFirstSeen'
+    filter_main_enable:
+        CommandLine|contains: '$false'
+    condition: all of selection_* and not filter_main_enable
+falsepositives:
+    - Troubleshooting on a lab machine
+level: high

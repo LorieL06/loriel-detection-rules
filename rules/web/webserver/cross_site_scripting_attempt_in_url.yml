@@ -1,0 +1,31 @@
+title: Cross Site Scripting Attempt In URL
+id: 078adeea-4225-42be-bfc2-fa3fc63c0065
+status: test
+description: |
+    Query string carrying script tags, event handler attributes or javascript URIs, plain or URL
+    encoded. Mostly scanners and bug bounty traffic, sometimes a real reflected XSS attempt.
+author: Bora Dogan
+date: 2026-12-22
+references:
+    - https://attack.mitre.org/techniques/T1059/007/
+tags:
+    - attack.execution
+    - attack.t1059.007
+logsource:
+    category: webserver
+detection:
+    selection:
+        cs-uri-query|contains:
+            - '<script'
+            - '%3Cscript'
+            - '<svg'
+            - '%3Csvg'
+            - 'javascript:'
+            - 'onerror='
+            - 'onload='
+            - 'alert('
+            - 'document.cookie'
+    condition: selection
+falsepositives:
+    - Applications that legitimately pass HTML in query parameters
+level: medium
